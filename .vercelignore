@@ -1,0 +1,12 @@
+_archive/
+proposals/
+redesign/
+redesign-b/
+redesign-c/
+images/files/
+images/files_more/
+images/files_linkedin_banner_more3/
+images/*.html
+images/*.zip
+README.md
+.DS_Store

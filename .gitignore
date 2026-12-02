@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Scratch / working files — not part of the deployed site
+_archive/
+index_.html
+index.txt
+images/*.zip
+images/**/*.zip
+
+# Tooling
+node_modules/
+.vercel/
+.env
+.env*.local
+
+# Design proposals and drafts — kept locally, never deployed
+proposals/
+redesign/
+redesign-b/
+redesign-c/
+
+# Local social/brand working assets (only the icons and og-image are deployed)
+images/files/
+images/files_more/
+images/files_linkedin_banner_more3/
+images/*.html

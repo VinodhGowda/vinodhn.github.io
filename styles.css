@@ -1,26 +1,10 @@
-/* vinodhn.dev styles. Colours and fonts: the :root block below. */
+/* vinodhn.dev styles. Colours and fonts: the :root block below.
+   Dec 2026 palette: navy ground (Saturn), green accent (Mercury), amber/gold actions (Jupiter),
+   silver-blue third accent (Moon). The red-family rust/coral is retired.
+   Contrast on navy: green 5.09, amber 7.13, gold 8.94, silver-blue 7.97; navy text on amber buttons 7.13. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-/* ============================================================
-   PALETTE — PROPOSAL, NOT THE SERIES VALUES.
-   Stand-in consistent with the design brief. Replace these
-   values when the real MLOps/AIOps/LLMOps figure hexes are
-   recovered; nothing below the variable block needs editing.
-
-   The five categorical hues of the previous design (teal, coral,
-   blue, green, purple) are collapsed onto the three-colour
-   palette, as requested:
-       --teal, --green   -> AIOps green
-       --blue, --purple  -> amber
-       --coral           -> LLMOps rust
-
-   Contrast on the navy ground (WCAG AA = 4.5:1 text, 3:1 non-text):
-     --text  14.72:1   --accent/green 5.09:1   --blue/amber 7.13:1
-     --text2  6.71:1   --text3        5.89:1   --coral      4.51:1
-   Every one of these improves on --bg2/--bg3, which are darker.
-   NOTE: the LLMOps rust #B4532A is 3.49:1 on navy and FAILS AA as
-   text. --coral is a lighter tint of the same hue (18deg) that
-   clears AA; the true rust is --cta, used only as a filled button.
-   ============================================================ */
+/* PALETTE (Dec 2026). --teal/--green = green accent; --blue/--purple = amber; --coral = silver-blue.
+   Variable names kept from the earlier design so the rest of the stylesheet is unchanged. */
 :root{
   /* card surfaces are RECESSED (darker than the ground), not raised.
      The palette navy #0D1B2A already sits at the maximum luminance
@@ -30,14 +14,14 @@
   --bg:#0D1B2A;--bg2:#0A1521;--bg3:#08101A;
   --text:#E6EDF3;--text2:#8FA3B8;--text3:#7C99B8;
   --accent:#2A9D6F;--accent2:#3FBD8A;--accent-dim:rgba(42,157,111,0.12);
-  --cta:#B4532A;--cta-hover:#9C4522;
+  --cta:#D99A2B;--cta-hover:#E3B341;
   /* cards sit only ~1.06:1 against the ground, so the border is what
      actually separates them: 0.75 alpha reads 2.35:1, hover on green */
   --card-border:rgba(69,108,147,0.75);--card-border-hover:rgba(42,157,111,0.7);
   --nav-bg:rgba(13,27,42,0.92);--nav-border:rgba(69,108,147,0.45);
   --glow:rgba(42,157,111,0.05);
   --teal:#2A9D6F;--teal-dim:rgba(42,157,111,0.12);
-  --coral:#C9663B;--coral-dim:rgba(180,83,42,0.14);
+  --coral:#8FB3D9;--coral-dim:rgba(143,179,217,0.14);
   --blue:#D99A2B;--blue-dim:rgba(217,154,43,0.12);
   --green:#2A9D6F;--green-dim:rgba(42,157,111,0.12);
   --purple:#D99A2B;--purple-dim:rgba(217,154,43,0.12);
@@ -62,8 +46,8 @@ nav .container{display:flex;justify-content:space-between;align-items:center}
 .nav-links{display:flex;gap:2rem;align-items:center}
 .nav-links a{font-size:0.85rem;color:var(--text2);letter-spacing:0.06em;text-transform:uppercase;font-weight:400}
 .nav-links a:hover{color:var(--accent)}
-.nav-cta{display:inline-block;text-decoration:none;background:var(--cta);border:1px solid var(--cta);color:#fff;padding:0.5rem 1.25rem;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-family:var(--font);transition:all .25s}
-.nav-cta:hover{background:var(--cta-hover);border-color:var(--cta-hover);color:#fff}
+.nav-cta{display:inline-block;text-decoration:none;background:var(--cta);border:1px solid var(--cta);color:var(--bg);font-weight:500;padding:0.5rem 1.25rem;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-family:var(--font);transition:all .25s}
+.nav-cta:hover{background:var(--cta-hover);border-color:var(--cta-hover);color:var(--bg)}
 @media(max-width:1180px){.nav-links{gap:1.1rem}.nav-links a{font-size:0.78rem;letter-spacing:0.04em}.nav-cta{white-space:nowrap;padding:0.45rem 0.9rem}}
 @media(max-width:960px) and (min-width:701px){.nav-links a[href="#research"],.nav-links a[href="#about"]{display:none}}
 
@@ -77,8 +61,8 @@ nav .container{display:flex;justify-content:space-between;align-items:center}
 .hero-sub{font-size:1.1rem;color:var(--text2);line-height:1.8;margin-bottom:2.5rem;font-weight:300}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;font-size:0.85rem;letter-spacing:0.06em;text-transform:uppercase;font-family:var(--font);font-weight:500;border:none;cursor:pointer;transition:all .25s}
-.btn-primary{background:var(--cta);color:#fff}
-.btn-primary:hover{background:var(--cta-hover);color:#fff}
+.btn-primary{background:var(--cta);color:var(--bg)}
+.btn-primary:hover{background:var(--cta-hover);color:var(--bg)}
 .btn-outline{background:transparent;border:1px solid var(--text3);color:var(--text2)}
 .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
 .hero-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}

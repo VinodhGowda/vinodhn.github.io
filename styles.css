@@ -291,3 +291,6 @@ main{display:block}
 .certs strong{color:var(--text);font-weight:500}
 @media(max-width:1024px){.cards,.cards.four{grid-template-columns:repeat(2,1fr)}.career{flex-wrap:wrap}.career > div{flex-basis:30% !important;min-width:150px;flex-grow:1}}
 @media(max-width:700px){.cards,.cards.four,.cards.two,.decisions,.certs{grid-template-columns:1fr}.career > div{flex-basis:100% !important}.principle{font-size:1.05rem}}
+
+.decision .tradeoff{margin-top:0.6rem;font-size:0.82rem;color:var(--text3)}
+.decision .tradeoff strong{color:var(--blue);font-weight:500}

@@ -14,7 +14,7 @@
   --bg:#0D1B2A;--bg2:#0A1521;--bg3:#08101A;
   --text:#E6EDF3;--text2:#8FA3B8;--text3:#7C99B8;
   --accent:#2A9D6F;--accent2:#3FBD8A;--accent-dim:rgba(42,157,111,0.12);
-  --cta:#D99A2B;--cta-hover:#E3B341;
+  --cta:#D99A2B;--cta-hover:#E3B341;--on-cta:#0D1B2A;
   /* cards sit only ~1.06:1 against the ground, so the border is what
      actually separates them: 0.75 alpha reads 2.35:1, hover on green */
   --card-border:rgba(69,108,147,0.4);--card-border-hover:rgba(42,157,111,0.7);
@@ -46,8 +46,8 @@ nav .container{display:flex;justify-content:space-between;align-items:center}
 .nav-links{display:flex;gap:2rem;align-items:center}
 .nav-links a{font-size:0.85rem;color:var(--text2);letter-spacing:0.06em;text-transform:uppercase;font-weight:400}
 .nav-links a:hover{color:var(--accent)}
-.nav-cta{display:inline-block;text-decoration:none;background:var(--cta);border:1px solid var(--cta);color:var(--bg);font-weight:500;padding:0.5rem 1.25rem;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-family:var(--font);transition:all .25s}
-.nav-cta:hover{background:var(--cta-hover);border-color:var(--cta-hover);color:var(--bg)}
+.nav-cta{display:inline-block;text-decoration:none;background:var(--cta);border:1px solid var(--cta);color:var(--on-cta);font-weight:500;padding:0.5rem 1.25rem;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-family:var(--font);transition:all .25s}
+.nav-cta:hover{background:var(--cta-hover);border-color:var(--cta-hover);color:var(--on-cta)}
 @media(max-width:1180px){.nav-links{gap:1.1rem}.nav-links a{font-size:0.78rem;letter-spacing:0.04em}.nav-cta{white-space:nowrap;padding:0.45rem 0.9rem}}
 @media(max-width:960px) and (min-width:701px){.nav-links a[href="#judgement"],.nav-links a[href="#lab"]{display:none}}
 
@@ -61,8 +61,8 @@ nav .container{display:flex;justify-content:space-between;align-items:center}
 .hero-sub{font-size:1.1rem;color:var(--text2);line-height:1.8;margin-bottom:2.5rem;font-weight:300}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;font-size:0.85rem;letter-spacing:0.06em;text-transform:uppercase;font-family:var(--font);font-weight:500;border:none;cursor:pointer;transition:all .25s}
-.btn-primary{background:var(--cta);color:var(--bg)}
-.btn-primary:hover{background:var(--cta-hover);color:var(--bg)}
+.btn-primary{background:var(--cta);color:var(--on-cta)}
+.btn-primary:hover{background:var(--cta-hover);color:var(--on-cta)}
 .btn-outline{background:transparent;border:1px solid var(--text3);color:var(--text2)}
 .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
 .hero-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
@@ -331,3 +331,51 @@ details.more[open] > summary{margin-bottom:2rem}
 details.more > summary::after{content:" +"}
 details.more[open] > summary::after{content:" \2212"}
 @media(max-width:700px){section{padding:4rem 0}.cards{gap:1.75rem}}
+
+/* ===== Ask about Vinodh (chat widget) ===== */
+.chat-launcher{position:fixed;right:1.25rem;bottom:1.25rem;z-index:90;background:var(--bg2);color:var(--text);border:1px solid var(--accent);padding:0.7rem 1.1rem;font-family:var(--font);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,0.45)}
+.chat-launcher:hover{background:var(--accent);color:var(--bg)}
+.chat-launcher.hidden{display:none}
+.chat-panel{display:none;position:fixed;right:1.25rem;bottom:1.25rem;z-index:91;width:min(380px,calc(100vw - 2rem));height:min(520px,calc(100vh - 2.5rem));background:var(--bg2);border:1px solid var(--card-border-hover);box-shadow:0 12px 40px rgba(0,0,0,0.55);flex-direction:column;font-family:var(--font)}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:0.8rem 1rem;border-bottom:1px solid var(--card-border);font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent2);font-weight:500}
+.chat-close{background:none;border:0;color:var(--text2);font-size:1.4rem;line-height:1;cursor:pointer;padding:0 0.25rem}
+.chat-close:hover{color:var(--text)}
+.chat-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem}
+.chat-msg{max-width:88%;font-size:0.92rem;line-height:1.6;padding:0.6rem 0.8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.bot{align-self:flex-start;color:var(--text);border-left:2px solid var(--accent);background:var(--accent-dim)}
+.chat-msg.user{align-self:flex-end;color:var(--text);background:var(--accent-dim);border:1px solid var(--card-border)}
+.chat-msg.pending{color:var(--text2)}
+.chat-row{display:flex;gap:0.5rem;padding:0.75rem 1rem 0.5rem;border-top:1px solid var(--card-border)}
+.chat-input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--card-border);color:var(--text);padding:0.6rem 0.7rem;font-family:var(--font);font-size:16px}
+.chat-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chat-input::placeholder{color:var(--text3)}
+.chat-send{background:var(--cta);border:1px solid var(--cta);color:var(--on-cta);font-family:var(--font);font-weight:500;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;padding:0 1rem;cursor:pointer}
+.chat-send:hover{background:var(--cta-hover)}
+.chat-send:disabled{opacity:0.5;cursor:default}
+.chat-note{padding:0 1rem 0.75rem;font-size:0.72rem;color:var(--text3);line-height:1.5}
+@media(max-width:500px){.chat-launcher{right:0.75rem;bottom:0.75rem}.chat-panel{right:0.5rem;bottom:0.5rem;width:calc(100vw - 1rem)}}
+
+/* ===== Nav button text: .nav-links a was overriding the button colour ===== */
+.nav-links a.nav-cta,.nav-links a.nav-cta:hover{color:var(--on-cta);font-weight:600}
+
+/* ===== Light theme (toggle in nav; dark stays the default) ===== */
+:root[data-theme="light"]{
+  --bg:#F7F9FB;--bg2:#FFFFFF;--bg3:#EDF1F5;
+  --text:#0D1B2A;--text2:#44576B;--text3:#566B80;
+  --accent:#1F7A56;--accent2:#1B6B4B;--accent-dim:rgba(31,122,86,0.08);
+  --cta:#D99A2B;--cta-hover:#E3B341;--on-cta:#0D1B2A;
+  --card-border:rgba(13,27,42,0.16);--card-border-hover:rgba(31,122,86,0.6);
+  --nav-bg:rgba(247,249,251,0.94);--nav-border:rgba(13,27,42,0.12);
+  --glow:rgba(31,122,86,0.04);
+  --teal:#1F7A56;--coral:#1F7A56;--blue:#1F7A56;--green:#1F7A56;--purple:#1F7A56;
+  --teal-dim:rgba(31,122,86,0.08);--coral-dim:rgba(31,122,86,0.08);--blue-dim:rgba(31,122,86,0.08);--green-dim:rgba(31,122,86,0.08);--purple-dim:rgba(31,122,86,0.08);
+}
+:root[data-theme="light"] .chat-launcher,:root[data-theme="light"] .chat-panel{box-shadow:0 6px 24px rgba(13,27,42,0.18)}
+.theme-toggle{background:none;border:1px solid var(--card-border);color:var(--text2);width:2.1rem;height:2.1rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;line-height:1;font-family:var(--font);padding:0}
+.theme-toggle:hover{border-color:var(--accent);color:var(--text)}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chat-chips{display:flex;flex-wrap:wrap;gap:0.4rem;padding:0.6rem 1rem 0;border-top:1px solid var(--card-border)}
+.chat-chip{background:none;border:1px solid var(--card-border);color:var(--text2);font-family:var(--font);font-size:0.75rem;padding:0.3rem 0.6rem;cursor:pointer}
+.chat-chip:hover{border-color:var(--accent);color:var(--text)}
+.chat-chips + .chat-row{border-top:0}

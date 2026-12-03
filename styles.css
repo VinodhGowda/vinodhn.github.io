@@ -17,21 +17,21 @@
   --cta:#D99A2B;--cta-hover:#E3B341;
   /* cards sit only ~1.06:1 against the ground, so the border is what
      actually separates them: 0.75 alpha reads 2.35:1, hover on green */
-  --card-border:rgba(69,108,147,0.75);--card-border-hover:rgba(42,157,111,0.7);
+  --card-border:rgba(69,108,147,0.4);--card-border-hover:rgba(42,157,111,0.7);
   --nav-bg:rgba(13,27,42,0.92);--nav-border:rgba(69,108,147,0.45);
   --glow:rgba(42,157,111,0.05);
   --teal:#2A9D6F;--teal-dim:rgba(42,157,111,0.12);
-  --coral:#8FB3D9;--coral-dim:rgba(143,179,217,0.14);
-  --blue:#D99A2B;--blue-dim:rgba(217,154,43,0.12);
+  --coral:#2A9D6F;--coral-dim:rgba(42,157,111,0.12);
+  --blue:#2A9D6F;--blue-dim:rgba(42,157,111,0.12);
   --green:#2A9D6F;--green-dim:rgba(42,157,111,0.12);
-  --purple:#D99A2B;--purple-dim:rgba(217,154,43,0.12);
+  --purple:#2A9D6F;--purple-dim:rgba(42,157,111,0.12);
   --font:"DM Sans",system-ui,sans-serif;
   --serif:"DM Serif Display",Georgia,serif;
   --max:100%;
 }
 html{background:var(--bg)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%239a9590' opacity='0.08'/%3E%3Cpath d='M0 40L80 40M40 0L40 80' stroke='%239a9590' stroke-width='0.2' opacity='0.04'/%3E%3C/svg%3E");background-size:80px 80px}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none;transition:color .2s}
 a:hover{color:var(--accent2)}
 ::selection{background:var(--accent);color:var(--bg)}
@@ -298,3 +298,36 @@ main{display:block}
 .edu-card.featured{border-top:3px solid var(--blue);background:var(--bg3)}
 .edu-card.featured .degree{font-size:1.3rem}
 #research .edu-grid{margin-bottom:0.5rem}
+
+/* ===== Dec 2026 calm pass: one accent, fewer boxes, collapsible detail ===== */
+section{padding:7rem 0}
+.card{background:transparent;border:0;border-top:1px solid var(--card-border);padding:1.4rem 0 0}
+.card:hover{border-color:var(--card-border)}
+.card.amber,.card.silver{border-top-color:var(--card-border)}
+.card .big{font-size:1.35rem;color:var(--text)}
+.card.amber .big,.card.silver .big{color:var(--text)}
+.card p,.card li{font-size:0.95rem;line-height:1.7}
+.cards{gap:2.5rem}
+.decision{background:transparent;border:0;border-left:2px solid var(--accent);padding:0.2rem 0 0.2rem 1.25rem}
+.decision p{font-size:0.95rem;line-height:1.7}
+.decision .tradeoff strong{color:var(--text2)}
+.decisions{gap:2.25rem 3rem}
+.tags span{background:transparent;border:1px solid var(--card-border);color:var(--text3)}
+.career > div{background:transparent}
+.certs div{background:transparent}
+.edu-card{background:transparent}
+.edu-card.featured{background:transparent;border-top:3px solid var(--accent)}
+.research-box{background:transparent}
+.thesis-summary{font-size:1rem;color:var(--text2);font-weight:300;line-height:1.8}
+.thesis-detail{margin-top:1.25rem}
+details.more{margin-top:2rem}
+details.more > summary{display:inline-block;cursor:pointer;list-style:none;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;color:var(--accent2);border:1px solid var(--card-border);padding:0.6rem 1.1rem}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary:hover{border-color:var(--accent);color:var(--text)}
+details.more > summary .open{display:none}
+details.more[open] > summary .closed{display:none}
+details.more[open] > summary .open{display:inline}
+details.more[open] > summary{margin-bottom:2rem}
+details.more > summary::after{content:" +"}
+details.more[open] > summary::after{content:" \2212"}
+@media(max-width:700px){section{padding:4rem 0}.cards{gap:1.75rem}}
